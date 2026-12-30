@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floyd AI Hub</title>
+<meta name="claude:search" content="Services website for Floyd AI Hub, which builds business automations. Visitors pick a sample enquiry and watch it move through a lead workflow, play two demo videos, read about four services, and write an enquiry. Dark navy page in blue and purple. Also: automation agency landing page, freelancer services site.">
+<meta name="description" content="I build automations for small businesses: new enquiries read, rated, saved and answered in seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#07081a;--panel:#12163b;--ink:#eef1ff;--soft:#b6bfe6;--blue:#3fa9ff;--purple:#a259ff;--violet:#5f2fd6;--navy:#0e1c55;--rule:#ffffff2e;--mix:linear-gradient(90deg,#2f74e0,#8440ec)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2{font-weight:800;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,68px)}
+h2{font-size:clamp(30px,4vw,48px)}
+h3{font-size:clamp(23px,2.5vw,31px);font-weight:700;line-height:1.12;letter-spacing:-.015em}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:2px solid transparent;border-radius:8px;font-size:17px;line-height:1.2;font-weight:700;font-family:inherit;text-decoration:none;cursor:pointer;background:var(--mix) border-box;color:#fff}
+.btn:hover{filter:brightness(1.14)}
+.btn.line{background:none;border-color:currentColor;color:#fff}
+.btn.line:hover{background:#ffffff1f}
+
+.top{position:sticky;top:0;z-index:9;background:var(--bg);color:#fff;padding:0 max(5vw,18px)}
+.top .in{display:flex;align-items:center;gap:26px;min-height:68px}
+.top a{text-decoration:none;font-weight:600;font-size:16px}
+.top nav{display:flex;gap:26px;margin-left:auto}
+.top nav a{padding:12px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.brand{font-weight:800!important;font-size:21px!important;letter-spacing:-.02em;white-space:nowrap}
+.top .btn{min-height:44px;padding:0 18px;white-space:nowrap}
+
+.hero{background:radial-gradient(90% 70% at 78% 8%,#34208c 0,#34208c00 70%),radial-gradient(70% 70% at 10% 60%,#123a86 0,#123a8600 70%),var(--bg);color:#fff;padding-top:clamp(36px,5vw,68px);padding-bottom:clamp(48px,6vw,84px)}
+.lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,5vw,80px);align-items:end}
+.lead p{font-size:19px;line-height:1.5;max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+.try{margin-top:clamp(36px,5vw,64px)}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pick span{font-weight:600;margin-right:6px}
+.pick button{min-height:44px;padding:0 16px;border-radius:8px;border:2px solid #ffffff80;background:none;color:#fff;font-size:16px;font-weight:600;font-family:inherit;cursor:pointer}
+.pick button:hover{border-color:#fff}
+.pick button[aria-pressed=true]{background:#fff;color:#2a1a86;border-color:#fff}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 14px;margin-top:30px}
+.flow li{position:relative;padding-top:48px}
+.flow li::before{content:"";position:absolute;top:12px;left:0;right:-14px;height:4px;background:#ffffff55}
+.flow li:last-child::before{right:auto;width:26px}
+.flow li::after{content:"";position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;background:var(--bg);border:4px solid #ffffff90}
+.flow li.on::before{background:linear-gradient(90deg,var(--blue),var(--purple))}.flow li:last-child.on::before{background:none}
+.flow li.on::after{background:var(--purple);border-color:#fff}
+.flow b{display:block;font-size:17px;line-height:1.25;margin-bottom:10px}
+.out{background:var(--panel);border:1px solid #5b7bff80;border-radius:4px 14px 14px 14px;padding:15px 16px;font-size:15px;line-height:1.45;min-height:196px;transition:opacity .25s}
+li:not(.on) .out{opacity:.16}
+.out strong{display:block;font-weight:700}
+.rate{display:inline-block;font-size:30px;font-weight:800;letter-spacing:-.01em;line-height:1;padding:9px 12px;border-radius:6px;margin-bottom:10px;background:var(--purple);color:#0b0620}
+.rate.WARM{background:var(--blue);color:#04142b}.rate.COLD{background:#ffffff26;color:#fff}
+.note{margin-top:16px;font-size:15px;color:#dbe2ff}
+
+.demo{background:var(--violet)}
+.demo .in{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.vid{border-radius:10px;overflow:hidden;background:#05060f}
+.vid video{width:100%;aspect-ratio:16/9;background:#05060f}
+.demo p{margin-top:16px;max-width:44ch}
+.demo ul{list-style:none;margin-top:18px;border-top:2px solid #fff}
+.demo li{padding:10px 0;border-bottom:1px solid #ffffff55;font-weight:600}
+
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(34px,5vw,64px) 0;border-top:1px solid var(--rule)}
+.jobs{margin-top:clamp(28px,4vw,52px)}
+.job p{margin-top:12px;max-width:50ch;color:var(--soft)}
+.job ul{margin:16px 0 0;padding-left:20px}
+.job li{padding:3px 0}.job li::marker{color:var(--blue)}
+.job .more{display:inline-block;margin-top:16px;font-weight:700;color:var(--blue);text-underline-offset:5px;padding:8px 0}
+.shot{border-radius:10px;width:100%;border:1px solid var(--rule)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair a{display:block;font-weight:600;text-underline-offset:4px}
+.pair img{aspect-ratio:4/3;object-fit:cover;object-position:top;margin-bottom:10px}
+.mini{background:#1f4fc4;color:#fff;border-radius:10px;padding:clamp(20px,3vw,34px)}
+.mini dl{display:grid;gap:0}
+.mini div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid #ffffff45}
+.mini div:last-child{border:0;padding-bottom:0}.mini div:first-child{padding-top:0}
+.mini dt{font-size:17px}.mini dd{font-size:clamp(17px,2vw,21px);font-weight:700;text-align:right}
+
+.how{background:var(--navy)}
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:clamp(28px,4vw,48px)}
+.steps li{counter-increment:s;border-top:4px solid var(--blue);padding-top:16px}
+.steps li::before{content:counter(s);display:block;font-size:44px;font-weight:800;line-height:1;color:var(--blue);margin-bottom:14px}
+.steps b{display:block;font-size:20px;line-height:1.2;margin-bottom:6px}
+
+.about .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--navy)}
+.about p{margin-top:16px;max-width:62ch}
+details{border-top:1px solid var(--rule);max-width:760px}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+.faq{margin-top:28px}
+summary{padding:15px 0;font-weight:700;cursor:pointer}
+details p{margin:0 0 18px!important;color:var(--soft)}
+
+.talk{background:var(--violet);color:#fff}
+.talk .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px)}
+.talk p{margin-top:16px;max-width:42ch}
+.talk .mail{font-size:clamp(17px,2vw,21px);font-weight:700;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--bg);border-radius:10px;padding:clamp(18px,3vw,32px)}
+label{display:grid;gap:6px;font-weight:600;font-size:16px}
+.full{grid-column:1/-1}
+input,textarea{width:100%;font-size:17px;line-height:1.4;font-family:inherit;color:var(--ink);background:var(--panel);border:2px solid #7f8ccc;border-radius:6px;padding:11px 12px;min-height:48px}
+::placeholder{color:#97a2d2}
+textarea{min-height:132px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--blue);outline:3px solid #3fa9ff55}
+form .acts{margin:0}
+#say{font-size:15px;min-height:1.5em;margin:0;max-width:none}
+footer{background:var(--bg);color:#fff;padding:28px max(5vw,18px)}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center}
+footer a{padding:8px 0;text-underline-offset:4px}footer .brand{margin-right:auto}
+
+@media(max-width:900px){
+ .top nav{display:none}.top .btn{margin-left:auto}
+ .lead,.demo .in,.job,.talk .in{grid-template-columns:minmax(0,1fr)}
+ .flow{grid-template-columns:minmax(0,1fr)}
+ .flow li{padding:0 0 22px 44px}
+ .flow li::before,.flow li:last-child::before{top:14px;bottom:-14px;left:12px;right:auto;width:4px;height:auto}
+ .flow li:last-child::before{display:none}
+ .out{min-height:0}
+ .steps{grid-template-columns:1fr 1fr}
+ .job figure,.job .mini{order:-1}
+}
+@media(max-width:600px){.steps,form,.about .in{grid-template-columns:minmax(0,1fr)}.about img{max-width:190px}.acts .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.out{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="#top">Floyd AI Hub</a>
+  <nav aria-label="Main"><a href="#work">What I build</a><a href="#how">How it works</a><a href="#about">About</a></nav>
+  <a class="btn" href="#contact">Send an enquiry</a>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="in">
+  <div class="lead">
+    <h1>Every new lead gets a reply ready in seconds</h1>
+    <div>
+      <p>I build automations for small businesses. They read each enquiry, rate it, save it to your CRM and write the reply for you to check.</p>
+      <div class="acts"><a class="btn" href="#contact">Send an enquiry</a><a class="btn line" href="#demo">Watch the demo</a></div>
+    </div>
+  </div>
+  <div class="try">
+    <div class="pick" role="group" aria-label="Sample enquiries"><span>Try a sample enquiry</span>
+      <button type="button" data-i="0" aria-pressed="true">Cafe owner</button><button type="button" data-i="1" aria-pressed="false">Plumber</button><button type="button" data-i="2" aria-pressed="false">Wrong fit</button></div>
+    <ol class="flow" id="flow">
+      <li class="on"><b>Enquiry arrives</b><div class="out"><strong>Sarah Miller, Green Leaf Cafe</strong>“We need help automating our online orders. Budget is $2,000 and we want to start next week.”</div></li>
+      <li class="on"><b>AI rates it</b><div class="out"><span class="rate HOT">HOT</span><br>Clear need, a budget, and she wants to start next week.</div></li>
+      <li class="on"><b>Saved to your CRM</b><div class="out"><strong>New contact</strong>Sarah Miller<br>Green Leaf Cafe<br>Rating and message saved</div></li>
+      <li class="on"><b>Reply drafted</b><div class="out">“Hi Sarah, thanks for reaching out about your online orders. Next week works. Could we talk through your current setup first?”</div></li>
+      <li class="on"><b>Team alerted</b><div class="out"><strong>New lead: Sarah Miller</strong>HOT. Wants online orders automated, starting next week.</div></li>
+    </ol>
+    <p class="note">These enquiries are made-up samples. The video below shows the real workflow running.</p>
+  </div>
+</div></section>
+
+<section class="band demo" id="demo"><div class="in">
+  <div class="vid"><video controls playsinline preload="none" poster="media/lead-agent.jpg" src="media/lead-agent.mp4" aria-label="Demo of the AI Lead Qualification Agent, 1 minute 22 seconds, with captions"></video></div>
+  <div>
+    <h2>See it handle a real form</h2>
+    <p>This is my AI Lead Qualification Agent, from a website form to a team alert in about 10 seconds. Nothing is sent until you press Send.</p>
+    <ul><li>Built in n8n with Claude AI</li><li>Connected to HubSpot, Gmail and Slack</li><li>1 minute 22 seconds, with captions</li></ul>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="in">
+  <h2>What I build</h2>
+  <div class="jobs">
+    <article class="job">
+      <div><h3>Lead and follow-up automation</h3>
+        <p>For businesses that get enquiries by form or email and can't always answer fast.</p>
+        <ul><li>Leads rated so you call the right one first</li><li>Contacts saved without copy and paste</li><li>Replies drafted in your inbox</li><li>Alerts in Slack or Telegram</li></ul>
+        <a class="more" href="#demo">Watch the lead demo</a></div>
+      <div class="mini"><dl>
+        <div><dt>Someone fills in your form</dt><dd>You do nothing</dd></div>
+        <div><dt>AI rates and saves the lead</dt><dd>You do nothing</dd></div>
+        <div><dt>The reply is waiting</dt><dd>You read it</dd></div>
+        <div><dt>The customer hears back</dt><dd>You press Send</dd></div></dl></div>
+    </article>
+    <article class="job">
+      <div><h3>Price and data workflows</h3>
+        <p>For Amazon sellers and online shops that check prices and products by hand.</p>
+        <ul><li>Prices compared across online shops on a schedule</li><li>Your profit rules applied to every product</li><li>Only the good matches saved to your sheet</li></ul>
+        <p>My own sourcing system has reviewed more than 43,000 deals in one scan.</p></div>
+      <figure class="vid"><video controls muted playsinline preload="none" poster="media/sourcing-demo.jpg" src="media/sourcing-demo.mp4" aria-label="The product sourcing system running"></video></figure>
+    </article>
+    <article class="job">
+      <div><h3>Shopify store builds</h3>
+        <p>For brands that need a complete store, ready to take orders.</p>
+        <ul><li>Products, collections and menus set up</li><li>Design, shipping and store policies</li><li>Listings written and images cleaned up</li></ul></div>
+      <figure class="pair"><a href="https://babyneedscovered.co.uk" target="_blank" rel="noopener"><img class="shot" src="media/store-3.jpg" alt="Baby Needs Covered store homepage" loading="lazy">Baby Needs Covered</a><a href="https://vapelyf.co.uk" target="_blank" rel="noopener"><img class="shot" src="media/store-2.jpg" alt="VapeLyf store homepage" loading="lazy">VapeLyf</a></figure>
+    </article>
+    <article class="job">
+      <div><h3>3D and AI websites</h3>
+        <p>For people who want a site visitors remember. Mine has a 3D desk to explore and an AI guide you can talk to.</p>
+        <a class="more" href="https://floydqwerty592.github.io/AIHub/" target="_blank" rel="noopener">Open my 3D portfolio</a></div>
+      <a href="https://floydqwerty592.github.io/AIHub/" target="_blank" rel="noopener"><img class="shot" src="media/portfolio.jpg" alt="Floyd's 3D portfolio, a glowing desk with floating objects" loading="lazy"></a>
+    </article>
+  </div>
+</div></section>
+
+<section class="band how" id="how"><div class="in">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><b>Tell me the task</b>Describe the job you repeat every day and the tools you use.</li>
+    <li><b>See a sample</b>I build a small version with made-up data, so you can see it work first.</li>
+    <li><b>Test it together</b>We run it on real cases and fix what isn't right.</li>
+    <li><b>Go live</b>It runs in your own accounts, and I show you how to use it.</li>
+  </ol>
+</div></section>
+
+<section class="band about" id="about"><div class="in">
+  <img src="media/floyd.jpg" alt="Floyd" loading="lazy">
+  <div>
+    <h2>Hi, I'm Floyd</h2>
+    <p>I've worked online since 2016 and with Amazon sellers in the US and UK since 2022. I started building automations to speed up my own product research, and now I build them for other businesses. I'm based in the Philippines and online during US and UK hours.</p>
+    <div class="faq">
+      <details><summary>Will the AI email my customers without me?</summary><p>Not unless you want it to. In the demo it only writes a draft, and you decide what to send.</p></details>
+      <details><summary>Do I need to change my tools?</summary><p>Usually not. I start with what you already use, such as Gmail, Google Sheets, HubSpot, Slack or Shopify.</p></details>
+      <details><summary>Are there running costs?</summary><p>Sometimes. AI use and some apps charge monthly. I tell you about those costs before we build.</p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="band talk" id="contact"><div class="in">
+  <div>
+    <h2>What do you want off your plate?</h2>
+    <p>Tell me about one task you repeat every week. I'll tell you if it can be automated.</p>
+    <p class="mail"><a href="mailto:floydqwerty592@gmail.com">floydqwerty592@gmail.com</a></p>
+    <p>Prefer Upwork? <a href="https://www.upwork.com/freelancers/~01692bf084eb688fc2" target="_blank" rel="noopener">See my Upwork profile</a></p>
+  </div>
+  <form id="ask">
+    <label for="who">Your name<input id="who" autocomplete="name" required></label>
+    <label for="biz">Business<input id="biz" autocomplete="organization"></label>
+    <label class="full" for="task">The task you want automated<textarea id="task" required placeholder="We copy every booking from email into a spreadsheet"></textarea></label>
+    <div class="acts full"><button class="btn" type="submit">Write the email</button><button class="btn line" type="button" id="copy">Copy the message</button></div>
+    <p id="say" class="full" role="status">This opens your email app with the message filled in. You press Send there.</p>
+  </form>
+</div></section>
+</main>
+<footer><div class="in"><span class="brand">Floyd AI Hub</span><a href="https://floydqwerty592.github.io/AIHub/" target="_blank" rel="noopener">3D portfolio</a><a href="https://www.upwork.com/freelancers/~01692bf084eb688fc2" target="_blank" rel="noopener">Upwork</a><a href="mailto:floydqwerty592@gmail.com">Email</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), lis=[...document.querySelectorAll('#flow li')], outs=lis.map(l=>l.querySelector('.out'));
+const samples=[outs.map(o=>o.innerHTML),
+ ['<strong>Tom Reed, Reed Plumbing</strong>“I type every booking into a spreadsheet at night. No rush, but I’d like to stop doing that.”',
+  '<span class="rate WARM">WARM</span><br>A clear problem, but no budget or date yet.',
+  '<strong>New contact</strong>Tom Reed<br>Reed Plumbing<br>Rating and message saved',
+  '“Hi Tom, that can be automated. Which app do your bookings come from? Once I know, I can show you a small sample.”',
+  '<strong>New lead: Tom Reed</strong>WARM. Wants bookings added to a spreadsheet. No rush.'],
+ ['<strong>Alex, no business given</strong>“Hi, do you buy old laptops? I have three to sell.”',
+  '<span class="rate COLD">COLD</span><br>Selling something, not asking for help.',
+  '<strong>New contact</strong>Alex<br>No business<br>Rating and message saved',
+  '“Hi Alex, thanks for the message. We don’t buy laptops, but I hope you find a buyer soon.”',
+  '<strong>New lead: Alex</strong>COLD. Wants to sell laptops. No call needed.']];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches; let timers=[];
+for(const b of document.querySelectorAll('.pick button')) b.addEventListener('click',()=>{
+  timers.forEach(clearTimeout); timers=[];
+  document.querySelectorAll('.pick button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  samples[b.dataset.i].forEach((h,i)=>{ if(!still) lis[i].classList.remove('on');
+    const go=()=>{outs[i].innerHTML=h;lis[i].classList.add('on')}; still?go():timers.push(setTimeout(go,150+i*650)); });
+});
+const text=()=>`Hi Floyd,\n\n${$('#task').value.trim()}\n\n${$('#who').value.trim()}${$('#biz').value.trim()?'\n'+$('#biz').value.trim():''}`;
+$('#ask').addEventListener('submit',e=>{e.preventDefault();
+  location.href='mailto:floydqwerty592@gmail.com?subject='+encodeURIComponent('Automation enquiry from '+$('#who').value.trim())+'&body='+encodeURIComponent(text());
+  $('#say').textContent='If your email app did not open, copy the message and send it to floydqwerty592@gmail.com.';});
+$('#copy').addEventListener('click',async()=>{ if(!$('#ask').reportValidity()) return;
+  try{await navigator.clipboard.writeText(text());$('#say').textContent='Copied. Send it to floydqwerty592@gmail.com.'}
+  catch{$('#say').textContent='Copying is blocked here. Email floydqwerty592@gmail.com instead.'}});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
